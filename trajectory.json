@@ -1,0 +1,341 @@
+[
+  {
+    "agent_name": "supervisor",
+    "node": "supervisor",
+    "output": "{\"action\":\"inventory\",\"handoff_to\":null,\"reasoning\":\"Користувач запитує про наявність саморізів в інвентарі.\"}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:18.149009+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "search_inventory",
+        "args": {
+          "query": "саморіз"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:18.690396+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "tools",
+    "output": "{\n  \"items\": [\n    {\n      \"name\": \"Саморіз 4×30 мм\",\n      \"category\": \"materials\",\n      \"quantity\": 30,\n      \"unit\": \"шт\"\n    },\n    {\n      \"name\": \"Саморіз 4×50 мм\",\n      \"category\": \"materials\",\n      \"quantity\": 20,\n      \"unit\": \"шт\"\n    }\n  ]\n}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:18.698320+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "В інвентарі є:\n\n- Саморіз 4×30 мм — 30 шт.\n- Саморіз 4×50 мм — 20 шт.",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:19.396572+00:00"
+  },
+  {
+    "agent_name": "supervisor",
+    "node": "supervisor",
+    "output": "{\"action\":\"project\",\"handoff_to\":null,\"reasoning\":\"Потрібно розрахувати площу фарбування, кількість фарби для двох шарів і кошторис за заданою ціною.\"}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:20.292643+00:00"
+  },
+  {
+    "agent_name": "project",
+    "node": "planner",
+    "output": "{\"goal\":\"Обчислити потрібну кількість фарби та скласти кошторис за наданими розмірами, витратою і ціною.\",\"steps\":[\"calculate: площа стіни та необхідний об’єм фарби для двох шарів\",\"build_estimate: кошторис фарби за обчисленою кількістю та ціною\"]}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:21.369183+00:00"
+  },
+  {
+    "agent_name": "project",
+    "node": "executor",
+    "output": "{\"Площа стіни, м²\": 10.0, \"Фарба для двох шарів, л\": 2.0}",
+    "tool_calls": [
+      {
+        "name": "calculate",
+        "args": {
+          "expressions": {
+            "Площа стіни, м²": "4*2.5",
+            "Фарба для двох шарів, л": "4*2.5*2/10"
+          }
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:22.111984+00:00"
+  },
+  {
+    "agent_name": "project",
+    "node": "replanner",
+    "output": "{\"action\":\"continue\",\"updated_steps\":[]}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:22.725546+00:00"
+  },
+  {
+    "agent_name": "project",
+    "node": "executor",
+    "output": "{\"items\": [{\"name\": \"Фарба\", \"quantity\": 2.0, \"unit\": \"л\", \"unit_price\": 250.0, \"total\": 500.0}], \"known_total\": 500.0, \"missing_prices\": []}",
+    "tool_calls": [
+      {
+        "name": "build_estimate",
+        "args": {
+          "items": [
+            {
+              "name": "Фарба",
+              "quantity": 2,
+              "unit": "л",
+              "unit_price": 250
+            }
+          ]
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:23.380914+00:00"
+  },
+  {
+    "agent_name": "project",
+    "node": "replanner",
+    "output": "{\"action\":\"continue\",\"updated_steps\":[]}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:23.945577+00:00"
+  },
+  {
+    "agent_name": "project",
+    "node": "answer",
+    "output": "Площа стіни — 10 м²; для двох шарів потрібно 2 л фарби за вказаною витратою.  \nКошторис: фарба — 2 л × 250 грн = **500 грн**; відсутніх цін немає.  \nРозрахунок не враховує можливі втрати фарби чи нерівність поверхні.  \nЯкщо перед фарбуванням свердлитимете або різатимете, надягайте захисні окуляри.",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:25.168017+00:00"
+  },
+  {
+    "agent_name": "supervisor",
+    "node": "supervisor",
+    "output": "{\"action\":\"researcher\",\"handoff_to\":null,\"reasoning\":\"Запит просить пораду щодо вибору кріплення для полиці в порожнистій цеглі.\"}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:25.937068+00:00"
+  },
+  {
+    "agent_name": "researcher",
+    "node": "agent",
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "search_knowledge",
+        "args": {
+          "query": "Кріплення полиці до порожнистої цегли: вибір дюбеля/анкера, навантаження, свердління, кронштейни"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:26.742459+00:00"
+  },
+  {
+    "agent_name": "researcher",
+    "node": "tools",
+    "output": "[{\"id\": \"doc-2\", \"text\": \"Кріплення в цеглу (brick wall). Потрібно враховувати, повнотіла цегла чи порожниста. Для порожнистої цегли обирають сумісні анкери та спосіб свердління за інструкцією виробника.\"}, {\"id\": \"doc-10\", \"text\": \"Фарбування (painting). Площу поверхні ділять на витрату фарби в квадратних метрах на літр і множать на кількість шарів. Витрату та час висихання беруть з інструкції конкретної фарби.\"}, {\"id\": \"doc-4\", \"text\": \"Болти, гайки та шайби (bolts, nuts, washers). Болт і гай",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:27.681465+00:00"
+  },
+  {
+    "agent_name": "researcher",
+    "node": "agent",
+    "output": "Для порожнистої цегли потрібне кріплення, яке виробник прямо вказує як сумісне з таким типом основи. Вибір також залежить від очікуваного навантаження та конструкції кронштейна. Свердліть способом, зазначеним в інструкції до кріплення, і дотримуйтеся вказаних там вимог до монтажу.  \n\nУ наявних матеріалах немає конкретних типорозмірів або допустимого навантаження — їх слід перевірити в характеристиках обраного кріплення.",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:29.058834+00:00"
+  },
+  {
+    "agent_name": "supervisor",
+    "node": "supervisor",
+    "output": "{\"action\":\"inventory\",\"handoff_to\":null,\"reasoning\":\"Запит на видалення молотка з інвентарю.\"}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:29.672769+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "search_inventory",
+        "args": {
+          "query": "молоток"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:30.341565+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "tools",
+    "output": "{\n  \"items\": [\n    {\n      \"name\": \"Молоток\",\n      \"category\": \"tools\",\n      \"quantity\": 1,\n      \"unit\": \"шт\"\n    }\n  ]\n}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:30.368730+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "delete_item",
+        "args": {
+          "name": "Молоток"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:30.954144+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "approval",
+    "output": "approved",
+    "tool_calls": [
+      {
+        "name": "delete_item",
+        "args": {
+          "name": "Молоток"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:31.689765+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "tools",
+    "output": "{\n  \"deleted\": {\n    \"name\": \"Молоток\",\n    \"category\": \"tools\",\n    \"quantity\": 1,\n    \"unit\": \"шт\"\n  }\n}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:31.694925+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "Молоток видалено з інвентарю.",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:32.245424+00:00"
+  },
+  {
+    "agent_name": "supervisor",
+    "node": "supervisor",
+    "output": "{\"action\":\"inventory\",\"handoff_to\":null,\"reasoning\":\"Запит на видалення матеріалу з інвентарю.\"}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:33.427731+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "search_inventory",
+        "args": {
+          "query": "саморіз 4×30 мм"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:34.015801+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "tools",
+    "output": "{\n  \"items\": [\n    {\n      \"name\": \"Саморіз 4×30 мм\",\n      \"category\": \"materials\",\n      \"quantity\": 30,\n      \"unit\": \"шт\"\n    }\n  ]\n}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:34.028130+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "delete_item",
+        "args": {
+          "name": "Саморіз 4×30 мм"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:34.586900+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "approval",
+    "output": "approved",
+    "tool_calls": [
+      {
+        "name": "delete_item",
+        "args": {
+          "name": "Саморіз 4×50 мм"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:34.640046+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "tools",
+    "output": "{\n  \"deleted\": {\n    \"name\": \"Саморіз 4×50 мм\",\n    \"category\": \"materials\",\n    \"quantity\": 20,\n    \"unit\": \"шт\"\n  }\n}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:34.646664+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "Видалено «Саморіз 4×50 мм».",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:35.196458+00:00"
+  },
+  {
+    "agent_name": "supervisor",
+    "node": "supervisor",
+    "output": "{\"action\":\"inventory\",\"handoff_to\":null,\"reasoning\":\"Запит на видалення інструмента з інвентарю.\"}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:35.966879+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "search_inventory",
+        "args": {
+          "query": "рулетка"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:36.468246+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "tools",
+    "output": "{\n  \"items\": [\n    {\n      \"name\": \"Рулетка 5 м\",\n      \"category\": \"tools\",\n      \"quantity\": 1,\n      \"unit\": \"шт\"\n    }\n  ]\n}",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:36.483789+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "delete_item",
+        "args": {
+          "name": "Рулетка 5 м"
+        }
+      }
+    ],
+    "timestamp": "2026-12-27T17:33:37.661071+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "approval",
+    "output": "rejected",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:37.691408+00:00"
+  },
+  {
+    "agent_name": "inventory",
+    "node": "agent",
+    "output": "Видалення рулетки 5 м відхилено. З інвентарю нічого не видалено.",
+    "tool_calls": [],
+    "timestamp": "2026-12-27T17:33:38.236964+00:00"
+  }
+]

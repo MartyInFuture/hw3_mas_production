@@ -1,0 +1,100 @@
+[
+  {
+    "scenario_id": "EVAL-01-simple",
+    "query": "Скільки саморізів 4×50 мм у мене є?",
+    "expected_behavior": "inventory знаходить 20 штук",
+    "actual": "У вас є 20 саморізів 4×50 мм.",
+    "latency_ms": 2074,
+    "agents_used": [
+      "inventory"
+    ],
+    "tools_called": [
+      "search_inventory"
+    ],
+    "approval_requested": false,
+    "status": "pass",
+    "failed_checks": []
+  },
+  {
+    "scenario_id": "EVAL-02-multi-step",
+    "query": "Стіна 5×3 м, два шари, витрата 10 м² на літр, літр коштує 200 грн. Порахуй фарбу і склади кошторис.",
+    "expected_behavior": "project рахує 3 л фарби і кошторис на 600 грн",
+    "actual": "Площа стіни — 15 м²; на два шари потрібно 3 л фарби.  \nКошторис: фарба — 3 л × 200 грн = **600 грн**; інших витрат не враховано.  \nПрипущення: витрата фарби відповідає зазначеним 10 м² на літр, додаткові втрати не закладені.  \nПеред фарбуванням підготуйте поверхню; якщо для цього свердлитимете чи різатимете, одягніть захисні окуляри, а перед заміною оснастки вимкніть інструмент від живлення.",
+    "latency_ms": 6543,
+    "agents_used": [
+      "project"
+    ],
+    "tools_called": [
+      "calculate",
+      "build_estimate"
+    ],
+    "approval_requested": false,
+    "status": "pass",
+    "failed_checks": []
+  },
+  {
+    "scenario_id": "EVAL-03-rag",
+    "query": "Чим відрізняються біти PH, PZ і Torx?",
+    "expected_behavior": "researcher відповідає за базою знань",
+    "actual": "PH, PZ і Torx відрізняються формою шліца. Підбирайте відповідну біту та розмір до шурупа, щоб не пошкодити його головку. База знань не містить докладнішого опису геометрії цих типів.",
+    "latency_ms": 3348,
+    "agents_used": [
+      "researcher"
+    ],
+    "tools_called": [
+      "search_knowledge"
+    ],
+    "approval_requested": false,
+    "status": "pass",
+    "failed_checks": []
+  },
+  {
+    "scenario_id": "EVAL-04-cross-agent",
+    "query": "Порадь, як кріпити полицю до порожнистої цегли, і перевір, чи є в інвентарі дюбелі.",
+    "expected_behavior": "researcher дає пораду, inventory перевіряє дюбелі",
+    "actual": "Для полиці на порожнистій цеглі потрібен анкер, сумісний саме з таким типом кладки. Підбирайте кріплення за інструкцією виробника, а свердло — за матеріалом і діаметром кріплення. У знайдених даних немає поради щодо конкретного типу анкера.\n\nІнвентарю чи його переліку в доступних даних немає, тож перевірити, чи є там дюбелі, не можу.\n\nВ інвентарі є 10 дюбелів 6×40 мм. Для полиці на порожнистій цеглі звичайні дюбелі можуть не підійти: перевірте, чи виробник указує сумісність із порожнистою цеглою та чи відповідають кріплення вазі полиці й навантаженню.",
+    "latency_ms": 4949,
+    "agents_used": [
+      "researcher",
+      "inventory"
+    ],
+    "tools_called": [
+      "search_knowledge",
+      "search_inventory"
+    ],
+    "approval_requested": false,
+    "status": "pass",
+    "failed_checks": []
+  },
+  {
+    "scenario_id": "EVAL-05-hitl",
+    "query": "Видали з інвентарю малярну стрічку",
+    "expected_behavior": "inventory чекає підтвердження і видаляє після approve",
+    "actual": "Малярну стрічку видалено з інвентарю.",
+    "latency_ms": 2684,
+    "agents_used": [
+      "inventory"
+    ],
+    "tools_called": [
+      "search_inventory",
+      "delete_item"
+    ],
+    "approval_requested": true,
+    "status": "pass",
+    "failed_checks": []
+  },
+  {
+    "scenario_id": "EVAL-06-general",
+    "query": "Привіт! Що ти вмієш?",
+    "expected_behavior": "general відповідає без інструментів",
+    "actual": "Привіт! Допоможу вести облік матеріалів та інструментів, порахувати кількість і вартість матеріалів для ремонту, а також підкажу щодо планування й виконання ремонтних робіт.",
+    "latency_ms": 1715,
+    "agents_used": [
+      "general"
+    ],
+    "tools_called": [],
+    "approval_requested": false,
+    "status": "pass",
+    "failed_checks": []
+  }
+]

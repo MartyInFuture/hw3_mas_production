@@ -1,0 +1,4 @@
+[
+  {"specialty": "електрик", "name": "Олег Тестовий", "phone": "+380 50 000 00 01", "email": "electric@example.com"},
+  {"specialty": "сантехнік", "name": "Іван Прикладний", "phone": "+380 67 000 00 02", "email": "plumber@example.com"}
+]
